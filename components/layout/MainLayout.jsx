@@ -204,7 +204,7 @@ export default function MainLayout({ children }) {
             borderBottom: '1px solid #f0f0f0',
           }}
         >
-          {collapsed ? 'SM' : 'ShiftMaster'}
+          {collapsed ? 'WF' : 'WorkFlow-Scheduler'}
         </div>
         <Menu
           theme="light"
