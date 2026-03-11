@@ -199,7 +199,7 @@ export default function MainLayout({ children }) {
             alignItems: 'center',
             justifyContent: 'center',
             color: 'var(--primary-color, #526bb1)',
-            fontSize: collapsed ? 18 : 20,
+            fontSize: collapsed ? 16 : 18,
             fontWeight: 'bold',
             borderBottom: '1px solid #f0f0f0',
           }}

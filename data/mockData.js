@@ -9,7 +9,7 @@ export const mockEmployees = [
     role: 'Manager',
     department: 'Operations',
     status: 'Available',
-    avatar: 'https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&w=100',
+    avatar: 'https://images.pexels.com/photos/1024311/pexels-photo-1024311.jpeg?auto=compress&cs=tinysrgb&w=100',
     employeeId: 'EMP001',
     hireDate: '2020-01-15',
   },

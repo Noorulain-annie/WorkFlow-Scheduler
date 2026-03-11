@@ -141,7 +141,7 @@ export default function SettingsPage() {
               <div>
                 <Text type="secondary">Developer</Text>
                 <br />
-                <Text strong>Your Name</Text>
+                <Text strong>Noorulain saleh </Text>
               </div>
             </Space>
           </Card>
