@@ -34,9 +34,11 @@ export default function CalendarPage() {
 
     return dayShifts.map((shift) => {
       const isConflict = conflicts.some((c) => c.shiftId === shift.id);
+      // Shorten name to first name only to save space
+      const firstName = shift.employeeName?.split(' ')[0] || shift.employeeName;
       return {
         type: shift.shiftType === 'day' ? 'success' : shift.shiftType === 'night' ? 'warning' : 'processing',
-        content: `${shift.employeeName}: ${shift.startTime} - ${shift.endTime}`,
+        content: `${firstName} ${shift.startTime}-${shift.endTime}`,
         shiftId: shift.id,
         shift,
         isConflict,
@@ -46,46 +48,63 @@ export default function CalendarPage() {
 
   const dateCellRender = (value) => {
     const listData = getListData(value);
+    const MAX_VISIBLE = 2;
+    const visible = listData.slice(0, MAX_VISIBLE);
+    const overflow = listData.length - MAX_VISIBLE;
+
     return (
-      <ul style={{ listStyle: 'none', padding: 0, margin: 0, height: '100%', overflow: 'hidden' }}>
-        {listData.map((item, index) => (
-          <li key={index} style={{ marginBottom: 2 }}>
-            <Card
-              size="small"
+      <div style={{ overflow: 'hidden', maxHeight: 78 }}>
+        {visible.map((item, index) => (
+          <div
+            key={index}
+            onClick={(e) => {
+              e.stopPropagation();
+              setEditingShift(item.shift);
+              form.setFieldsValue({
+                employeeId: item.shift.employeeId,
+                shiftType: item.shift.shiftType,
+                startTime: item.shift.startTime,
+                endTime: item.shift.endTime,
+                department: item.shift.department,
+                notes: item.shift.notes,
+              });
+              setModalOpen(true);
+            }}
+            style={{
+              cursor: 'pointer',
+              marginBottom: 2,
+              padding: '1px 4px',
+              borderRadius: 3,
+              border: `1px solid ${item.isConflict ? '#f5222d' : '#d9d9d9'}`,
+              backgroundColor: item.isConflict ? '#fff1f0' : '#f6ffed',
+              display: 'flex',
+              alignItems: 'center',
+              gap: 2,
+              overflow: 'hidden',
+            }}
+          >
+            <span
               style={{
-                padding: '2px 4px',
-                cursor: 'pointer',
-                borderColor: item.isConflict ? '#f5222d' : undefined,
-                borderWidth: item.isConflict ? 2 : 1,
                 fontSize: 10,
-                lineHeight: 1.2,
-                minHeight: 'auto',
-                margin: 0,
-              }}
-              bodyStyle={{ padding: '2px 4px', margin: 0 }}
-              onClick={() => {
-                setEditingShift(item.shift);
-                form.setFieldsValue({
-                  employeeId: item.shift.employeeId,
-                  shiftType: item.shift.shiftType,
-                  startTime: item.shift.startTime,
-                  endTime: item.shift.endTime,
-                  department: item.shift.department,
-                  notes: item.shift.notes,
-                });
-                setModalOpen(true);
+                lineHeight: '16px',
+                whiteSpace: 'nowrap',
+                overflow: 'hidden',
+                textOverflow: 'ellipsis',
+                flex: 1,
+                minWidth: 0,
               }}
             >
-              <Space size={2} style={{ alignItems: 'center' }}>
-                <Text ellipsis style={{ fontSize: 10, lineHeight: 1.2, whiteSpace: 'nowrap' }}>
-                  {item.content}
-                </Text>
-                {item.isConflict && <WarningOutlined style={{ color: '#f5222d', fontSize: 10, flexShrink: 0 }} />}
-              </Space>
-            </Card>
-          </li>
+              {item.content}
+            </span>
+            {item.isConflict && <WarningOutlined style={{ color: '#f5222d', fontSize: 9, flexShrink: 0 }} />}
+          </div>
         ))}
-      </ul>
+        {overflow > 0 && (
+          <div style={{ fontSize: 10, color: '#8c8c8c', lineHeight: '14px', paddingLeft: 2 }}>
+            +{overflow} more
+          </div>
+        )}
+      </div>
     );
   };
 
@@ -198,6 +217,29 @@ export default function CalendarPage() {
           style={{ marginBottom: 16 }}
         />
       )}
+
+      <style>{`
+        .ant-picker-calendar .ant-picker-cell .ant-picker-calendar-date-content,
+        .ant-picker-calendar-date-content {
+          height: 72px !important;
+          max-height: 72px !important;
+          overflow: hidden !important;
+          line-height: 1 !important;
+        }
+        .ant-picker-calendar .ant-picker-cell-inner,
+        .ant-picker-calendar-date {
+          overflow: hidden !important;
+          min-height: unset !important;
+        }
+        .ant-picker-calendar table tr {
+          height: 100px !important;
+          max-height: 100px !important;
+        }
+        .ant-picker-calendar table td {
+          overflow: hidden !important;
+          vertical-align: top !important;
+        }
+      `}</style>
 
       <Row gutter={[16, 16]}>
         <Col xs={24} lg={16}>
